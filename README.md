@@ -42,7 +42,7 @@ The plugin is on Maven Central (`io.github.diagscope:diagscope-maven-plugin`). N
 <plugin>
   <groupId>io.github.diagscope</groupId>
   <artifactId>diagscope-maven-plugin</artifactId>
-  <version>0.1.8</version>
+  <version>0.1.9</version>
   <executions>
     <execution>
       <goals><goal>scan</goal></goals>   <!-- bound to the verify phase -->
@@ -54,7 +54,7 @@ The plugin is on Maven Central (`io.github.diagscope:diagscope-maven-plugin`). N
 Or run it once, without touching the POM:
 
 ```bash
-mvn io.github.diagscope:diagscope-maven-plugin:0.1.8:scan -Ddiagscope.failOn=ERROR -Ddiagscope.failOnConfidence=HIGH
+mvn io.github.diagscope:diagscope-maven-plugin:0.1.9:scan -Ddiagscope.failOn=ERROR -Ddiagscope.failOnConfidence=HIGH
 ```
 
 With no gate configured the build only reports. It runs per module, and one `diagscope.yml` at the repository root
@@ -71,7 +71,7 @@ only; other assistants read the instructions and may run the command, but nothin
 the tool:
 
 ```bash
-java -jar diagscope-0.1.8.jar init-agent --command "java -jar /path/to/diagscope-0.1.8.jar"
+java -jar diagscope-0.1.9.jar init-agent --command "java -jar /path/to/diagscope-0.1.9.jar"
 ```
 
 See the [tap README](https://github.com/DiagScope/homebrew-tap#using-it-with-ai-coding-assistants).
@@ -108,17 +108,17 @@ java -version
 gh release download --repo DiagScope/releases --pattern 'diagscope-*.jar'
 
 # a specific version (the tag is the version with a "v")
-gh release download v0.1.8 --repo DiagScope/releases --pattern 'diagscope-*.jar'
+gh release download v0.1.9 --repo DiagScope/releases --pattern 'diagscope-*.jar'
 
 # without the GitHub CLI
-curl -fLO https://github.com/DiagScope/releases/releases/download/v0.1.8/diagscope-0.1.8.jar
+curl -fLO https://github.com/DiagScope/releases/releases/download/v0.1.9/diagscope-0.1.9.jar
 ```
 
 **3. Verify it** (optional, recommended). Each Homebrew formula records the SHA-256 of the JAR it installs:
 
 ```bash
-shasum -a 256 diagscope-0.1.8.jar        # macOS
-sha256sum diagscope-0.1.8.jar            # Linux
+shasum -a 256 diagscope-0.1.9.jar        # macOS
+sha256sum diagscope-0.1.9.jar            # Linux
 ```
 
 The expected value is the `sha256` line of
@@ -128,10 +128,10 @@ history of that file has it for older versions).
 **4. Run it**, and optionally add an alias so you can type `diagscope`:
 
 ```bash
-java -jar diagscope-0.1.8.jar --version
-java -jar diagscope-0.1.8.jar scan --project /path/to/project
+java -jar diagscope-0.1.9.jar --version
+java -jar diagscope-0.1.9.jar scan --project /path/to/project
 
-alias diagscope='java -jar /path/to/diagscope-0.1.8.jar'
+alias diagscope='java -jar /path/to/diagscope-0.1.9.jar'
 ```
 
 ---
@@ -182,8 +182,8 @@ Download a pinned JAR in the job and run it. Pinning a version keeps results rep
     distribution: temurin
     java-version: '17'
 - run: |
-    curl -fLO https://github.com/DiagScope/releases/releases/download/v0.1.8/diagscope-0.1.8.jar
-    java -jar diagscope-0.1.8.jar scan --project . --format HTML,JSON,SARIF --fail-on ERROR --fail-on-confidence HIGH
+    curl -fLO https://github.com/DiagScope/releases/releases/download/v0.1.9/diagscope-0.1.9.jar
+    java -jar diagscope-0.1.9.jar scan --project . --format HTML,JSON,SARIF --fail-on ERROR --fail-on-confidence HIGH
 - uses: actions/upload-artifact@v4
   if: always()
   with:
@@ -213,7 +213,7 @@ Highlights only. Every release's page has its notes, and the
 
 ## Versions and release notes
 
-- Releases are tagged `v<version>`, for example `v0.1.8`.
+- Releases are tagged `v<version>`, for example `v0.1.9`.
 - Versions containing `alpha`, `beta` or `rc` are published as **pre-releases**. DiagScope is in an early stage, so rules,
   report layout and options can change between versions: read the release notes before moving a pinned version.
 - Older versions stay available; pin one by downloading its JAR, or with Homebrew by running `brew pin diagscope`.
@@ -226,7 +226,7 @@ Highlights only. Every release's page has its notes, and the
 |---|---|
 | `UnsupportedClassVersionError` or "class file version 61.0" | Your Java is older than 17. Install Java 17 or newer (Homebrew users get it automatically) and check `java -version`. Versions 0.1.4 and earlier need Java 25 ("class file version 69.0"). |
 | `command not found: diagscope` | With Homebrew, run `brew install diagscope` and open a new terminal. With the JAR, use `java -jar …` or the alias above. |
-| `gh release download` finds no release | `gh` skips pre-releases when no tag is given. Name the tag explicitly, for example `gh release download v0.1.8 …`. |
+| `gh release download` finds no release | `gh` skips pre-releases when no tag is given. Name the tag explicitly, for example `gh release download v0.1.9 …`. |
 | The checksum does not match | Download again; if it still differs, do not run the file and report it to the maintainers. |
 | A finding looks wrong for your code | Open an issue on [DiagScope/diagscope](https://github.com/DiagScope/diagscope/issues) with the few lines of source around it. Reports like that are how rules get corrected. |
 
